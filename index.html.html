@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>محمود أبو خلف | لفلاتر المياه المنزلية</title>
+    
+    <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0066ff;
+            --secondary-color: #00d2ff;
+            --bg-dark: #0a0e14;
+            --bg-card: rgba(18, 24, 34, 0.85);
+            --text-light: #f8f9fa;
+            --text-muted: #c1c9cf;
+            --overlay-dark: rgba(5, 7, 10, 0.85); /* تم تخفيف التظليل قليلاً لتظهر تفاصيل الرسمة */
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-muted);
+            /* هنا تم ربط الصورة الجديدة التي ستقوم بتحميلها */
+            background-image: url('bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            position: relative;
+            z-index: 0;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--overlay-dark);
+            z-index: -1;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-weight: 800; color: var(--text-light); }
+
+        /* Preloader */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #05070a; z-index: 999999;
+            display: flex; justify-content: center; align-items: center; flex-direction: column;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .loader-icon {
+            font-size: 5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: bounceWater 1.5s infinite;
+        }
+        @keyframes bounceWater {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        /* Navbar */
+        .navbar {
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+            padding: 12px 0;
+            background: rgba(10, 14, 20, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .navbar-brand {
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .nav-link { font-weight: 600; color: var(--text-light) !important; transition: 0.3s; }
+        .nav-link:hover { color: var(--secondary-color) !important; }
+
+        /* Language Switcher */
+        .lang-btn {
+            background: rgba(255,255,255,0.1);
+            color: white; border: none; border-radius: 50px;
+            padding: 5px 15px; font-size: 0.9rem;
+        }
+        .dropdown-menu-dark { background-color: #121822; border-color: rgba(255,255,255,0.1); }
+
+        /* Cart Icon */
+        .cart-icon-wrapper {
+            position: relative; cursor: pointer; color: white; font-size: 1.3rem; margin: 0 15px;
+        }
+        .cart-badge {
+            position: absolute; top: -5px; right: -8px;
+            background-color: #ff3366; color: white; font-size: 0.65rem;
+            font-weight: bold; padding: 2px 5px; border-radius: 50%;
+        }
+
+        /* Buttons */
+        .btn-gradient {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white; border: none; box-shadow: 0 8px 20px rgba(0, 102, 255, 0.3); transition: 0.3s;
+        }
+        .btn-gradient:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0, 102, 255, 0.5); color: white; }
+
+        /* Hero Section */
+        .hero-section { padding: 120px 0 60px 0; }
+        .hero-title { font-size: 3.5rem; line-height: 1.3; }
+        
+        /* تأثير التأرجح للصورة الكبيرة */
+        .floating-img { 
+            animation: swing-float 5s ease-in-out infinite; 
+            max-width: 100%; 
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6)); 
+            transform-origin: center center;
+        }
+        @keyframes swing-float {
+            0%, 100% { transform: translateY(0) rotate(-4deg); }
+            50% { transform: translateY(-25px) rotate(4deg); }
+        }
+
+        /* Collage Grid System */
+        .collage-container { display: flex; flex-direction: column; gap: 80px; padding: 40px 0; }
+        .collage-cluster { display: grid; gap: 20px; }
+        .collage-card {
+            background: var(--bg-card); border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px; padding: 20px; transition: 0.3s;
+            backdrop-filter: blur(15px); position: relative; display: flex; flex-direction: column;
+        }
+        .collage-card:hover { border-color: var(--primary-color); transform: translateY(-5px); z-index: 10; }
+
+        .product-img-wrapper {
+            width: 100%; height: 200px; background: rgba(255,255,255,0.03);
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            padding: 15px; margin-bottom: 15px;
+        }
+        .product-img-wrapper img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .price-placeholder {
+            background: rgba(0, 102, 255, 0.1); border: 1px dashed var(--secondary-color);
+            padding: 10px; border-radius: 10px; margin: 15px 0; text-align: center;
+            color: var(--secondary-color); font-weight: bold; font-size: 1rem;
+        }
+
+        .qty-input {
+            width: 60px; text-align: center; background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 8px;
+            padding: 5px; height: 40px; margin-inline-end: 10px;
+        }
+
+        /* RESPONSIVE LOGIC */
+        /* PC */
+        @media (min-width: 992px) {
+            .collage-cluster { grid-template-columns: 40% 60%; align-items: center; }
+            .main-card { grid-column: 2 / 3; grid-row: 1 / 3; padding: 30px; }
+            .main-card .product-img-wrapper { height: 320px; }
+            .side-card-1 { grid-column: 1 / 2; grid-row: 1 / 2; transform: translateX(-40px) translateY(30px); }
+            .side-card-2 { grid-column: 1 / 2; grid-row: 2 / 3; transform: translateX(-20px) translateY(-20px); }
+            
+            .cluster-reverse { grid-template-columns: 60% 40%; }
+            .cluster-reverse .main-card { grid-column: 1 / 2; }
+            .cluster-reverse .side-card-1 { grid-column: 2 / 3; transform: translateX(40px) translateY(30px); }
+            .cluster-reverse .side-card-2 { grid-column: 2 / 3; transform: translateX(20px) translateY(-20px); }
+        }
+        
+        /* IPAD / Tablet */
+        @media (max-width: 991px) and (min-width: 768px) {
+            .collage-cluster { grid-template-columns: 1fr 1fr; gap: 20px; }
+            .main-card { grid-column: 1 / 3; } 
+            .side-card-1, .side-card-2 { grid-column: span 1; transform: none !important; }
+            .collage-container { gap: 40px; }
+        }
+
+        /* Mobile */
+        @media (max-width: 767px) {
+            .hero-title { font-size: 2.2rem; }
+            .hero-section { padding-top: 100px; text-align: center !important; }
+            .collage-cluster { grid-template-columns: 1fr; gap: 15px; } 
+            .collage-card { transform: none !important; margin: 0; }
+            .collage-container { gap: 30px; }
+            .cart-icon-wrapper { margin: 15px 0; display: inline-block; }
+            .navbar-collapse { text-align: center; background: #0a0e14; padding: 20px; border-radius: 10px; margin-top: 10px; }
+        }
+
+        /* Modal */
+        .modal-content { background-color: #121822; color: white; border: 1px solid rgba(255,255,255,0.1); }
+        .form-control { background-color: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; }
+
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed; bottom: 20px; left: 20px; width: 60px; height: 60px;
+            background-color: #25D366; color: white; border-radius: 50%;
+            text-align: center; font-size: 35px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 1000; line-height: 60px; animation: pulse-wa 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <i class="fas fa-tint loader-icon"></i>
+        <h3 class="text-white mt-3 fw-bold" data-i18n="brand_name">محمود أبو خلف</h3>
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="fas fa-tint me-1 text-info"></i> <span data-i18n="brand_short">أبو خلف</span></a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars text-light fs-3"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home" data-i18n="nav_home">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products" data-i18n="nav_products">المنتجات</a></li>
+                    
+                    <li class="nav-item dropdown ms-lg-3 my-2 my-lg-0">
+                        <button class="dropdown-toggle lang-btn" type="button" data-bs-toggle="dropdown">
+                            🌐 <span id="current-lang">العربية</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="#" onclick="changeLang('ar')">العربية (AR)</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeLang('en')">English (EN)</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeLang('tr')">Türkçe (TR)</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="cart-icon-wrapper" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </div>
+
+                <a href="https://wa.me/905355195730" target="_blank" class="btn btn-gradient px-4 py-2 rounded-pill fw-bold mt-3 mt-lg-0">
+                    <span data-i18n="nav_contact">تواصل معنا</span> <i class="fab fa-whatsapp mx-1"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center text-center text-lg-start">
+                <div class="col-lg-6 mb-5">
+                    <h1 class="hero-title"><span data-i18n="hero_title_1">مياه نقية وصحية،</span><br><span style="color: var(--secondary-color);" data-i18n="hero_title_2">بأعلى معايير الجودة.</span></h1>
+                    <p class="fs-5 text-muted my-4" data-i18n="hero_desc">استعرض مجموعتنا المتميزة من فلاتر المياه المنزلية والمركزية. أضف ما تحتاجه لقائمة الاستفسار وسنتواصل معك فوراً.</p>
+                    <a href="#products" class="btn btn-gradient btn-lg px-5 rounded-pill fw-bold shadow" data-i18n="hero_btn">استعرض المعرض</a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://cdn.salla.sa/ePlzgY/3c8931d3-c361-4cf9-8cda-3264464f68ed-1000x1000-v1IzCCB70mYTjP6l2TMAXwfkU7SJ1HejZtqYpqUB.png" alt="Filter" class="floating-img img-fluid" style="max-height: 450px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="content-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-info fw-bold mb-2 d-block" data-i18n="gallery_sub">التصميم العصري</span>
+                <h2 class="display-5 fw-bolder mb-0" data-i18n="gallery_title">معرض منتجاتنا الفاخرة</h2>
+            </div>
+            
+            <div class="collage-container">
+                <div class="collage-cluster">
+                    
+                    <div class="collage-card side-card-1">
+                        <div class="product-img-wrapper"><img src="https://cdn.salla.sa/rAQrNo/cmImt0JSwHFCh6j1GNnxFKA338oJIJPx0jgznl9Q.png" alt="Filter"></div>
+                        <h5 class="text-light fw-bold" data-i18n="prod_1_title">فلتر منزلي (7 مراحل)</h5>
+                        <div class="price-placeholder"><i class="fab fa-whatsapp mx-1"></i><span data-i18n="contact_for_price">تواصل للاستفسار</span></div>
+                        <div class="d-flex align-items-center">
+                            <input type="number" class="qty-input" value="1" min="1">
+                            <button class="btn btn-gradient flex-grow-1 rounded-pill add-to-cart-btn" data-name="prod_1_title" data-image="https://cdn.salla.sa/rAQrNo/cmImt0JSwHFCh6j1GNnxFKA338oJIJPx0jgznl9Q.png"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="collage-card side-card-2">
+                        <div class="product-img-wrapper"><img src="https://cdn.salla.sa/wnNdB/QIVqLBolqgs8w500WdM57xcEX7sZBUgATm4umpwa.jpg" alt="Filter"></div>
+                        <h5 class="text-light fw-bold" data-i18n="prod_2_title">جهاز تحلية متطور</h5>
+                        <div class="price-placeholder"><i class="fab fa-whatsapp mx-1"></i><span data-i18n="contact_for_price">تواصل للاستفسار</span></div>
+                        <div class="d-flex align-items-center">
+                            <input type="number" class="qty-input" value="1" min="1">
+                            <button class="btn btn-gradient flex-grow-1 rounded-pill add-to-cart-btn" data-name="prod_2_title" data-image="https://cdn.salla.sa/wnNdB/QIVqLBolqgs8w500WdM57xcEX7sZBUgATm4umpwa.jpg"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="collage-card main-card">
+                        <div class="product-img-wrapper"><img src="https://cdn.salla.sa/ePlzgY/3c8931d3-c361-4cf9-8cda-3264464f68ed-1000x1000-v1IzCCB70mYTjP6l2TMAXwfkU7SJ1HejZtqYpqUB.png" alt="Filter"></div>
+                        <h4 class="text-light fw-bold" data-i18n="prod_3_title">فلتر تنقية - كوري أصلي</h4>
+                        <p class="text-muted small" data-i18n="prod_3_desc">نظام حماية متكامل يضمن إزالة كافة الشوائب بفعالية 100%.</p>
+                        <div class="price-placeholder"><i class="fab fa-whatsapp mx-1"></i><span data-i18n="contact_for_price">تواصل للاستفسار</span></div>
+                        <div class="d-flex align-items-center">
+                            <input type="number" class="qty-input" value="1" min="1">
+                            <button class="btn btn-gradient flex-grow-1 rounded-pill add-to-cart-btn" data-name="prod_3_title" data-image="https://cdn.salla.sa/ePlzgY/3c8931d3-c361-4cf9-8cda-3264464f68ed-1000x1000-v1IzCCB70mYTjP6l2TMAXwfkU7SJ1HejZtqYpqUB.png"><span data-i18n="add_btn">أضف للاستفسار</span> <i class="fas fa-plus mx-1"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="collage-cluster cluster-reverse">
+                    
+                    <div class="collage-card main-card">
+                        <div class="product-img-wrapper"><img src="https://arabiya-intl.com/wp-content/uploads/2024/06/%D9%81%D9%84%D8%A7%D8%AA%D8%B1-%D9%85%D9%8A%D8%A7%D9%87-%D9%85%D8%B1%D9%83%D8%B2%D9%8A%D8%A9-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A%D8%A9-1024x1024.jpg" alt="Central Filter"></div>
+                        <h4 class="text-light fw-bold" data-i18n="prod_4_title">فلاتر مياه مركزية للمباني</h4>
+                        <p class="text-muted small" data-i18n="prod_4_desc">أنظمة ضخمة مخصصة لتنقية مياه المباني والفلل من المصدر الرئيسي.</p>
+                        <div class="price-placeholder"><i class="fab fa-whatsapp mx-1"></i><span data-i18n="contact_for_price">تواصل للاستفسار</span></div>
+                        <div class="d-flex align-items-center">
+                            <input type="number" class="qty-input" value="1" min="1">
+                            <button class="btn btn-gradient flex-grow-1 rounded-pill add-to-cart-btn" data-name="prod_4_title" data-image="https://arabiya-intl.com/wp-content/uploads/2024/06/%D9%81%D9%84%D8%A7%D8%AA%D8%B1-%D9%85%D9%8A%D8%A7%D9%87-%D9%85%D8%B1%D9%83%D8%B2%D9%8A%D8%A9-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A%D8%A9-1024x1024.jpg"><span data-i18n="add_btn">أضف للاستفسار</span> <i class="fas fa-plus mx-1"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="collage-card side-card-1">
+                        <div class="product-img-wrapper"><img src="https://cdn.salla.sa/oGdKv/1583c9f0-5609-496d-b832-4ba644155867-1000x996.72667757774-SwL91B8JuwQMoRjzz4uK0xJ4M9Xv9tHxrJuzDiPe.jpg" alt="Filter"></div>
+                        <h5 class="text-light fw-bold" data-i18n="prod_5_title">نظام تنقية مدمج</h5>
+                        <div class="price-placeholder"><i class="fab fa-whatsapp mx-1"></i><span data-i18n="contact_for_price">تواصل للاستفسار</span></div>
+                        <div class="d-flex align-items-center">
+                            <input type="number" class="qty-input" value="1" min="1">
+                            <button class="btn btn-gradient flex-grow-1 rounded-pill add-to-cart-btn" data-name="prod_5_title" data-image="https://cdn.salla.sa/oGdKv/1583c9f0-5609-496d-b832-4ba644155867-1000x996.72667757774-SwL91B8JuwQMoRjzz4uK0xJ4M9Xv9tHxrJuzDiPe.jpg"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="collage-card side-card-2">
+                        <div class="product-img-wrapper"><img src="https://cdn.salla.sa/VAOPQ/ad1df768-663b-4e6b-891a-eda7f903cc02-1000x889.65517241379-29gzrUD0UQ3NMfoIsgeqeYNS99vlr8vtubcKRoHy.png" alt="Filter"></div>
+                        <h5 class="text-light fw-bold" data-i18n="prod_6_title">طقم شمعات الصيانة</h5>
+                        <div class="price-placeholder"><i class="fab fa-whatsapp mx-1"></i><span data-i18n="contact_for_price">تواصل للاستفسار</span></div>
+                        <div class="d-flex align-items-center">
+                            <input type="number" class="qty-input" value="1" min="1">
+                            <button class="btn btn-gradient flex-grow-1 rounded-pill add-to-cart-btn" data-name="prod_6_title" data-image="https://cdn.salla.sa/VAOPQ/ad1df768-663b-4e6b-891a-eda7f903cc02-1000x889.65517241379-29gzrUD0UQ3NMfoIsgeqeYNS99vlr8vtubcKRoHy.png"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-5" style="background: #05070a;">
+        <div class="container">
+            <h2 class="text-white fw-bolder mb-3" data-i18n="footer_title" style="text-shadow: 0 0 10px rgba(255,255,255,0.3);">محمود أبو خلف لفلاتر المياه</h2>
+            <p class="text-white fw-bold fs-5 mb-4" data-i18n="footer_desc" style="text-shadow: 0 0 8px rgba(255,255,255,0.2);">إسطنبول - تركيا | واتساب: +905355195730</p>
+            <hr class="border-secondary my-4">
+            <p class="text-white fw-bold mb-0 fs-6" data-i18n="footer_copy">جميع الحقوق محفوظة &copy; 2024</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-list-ul mx-2 text-info"></i> <span data-i18n="modal_title">قائمة الاستفسار</span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-container"><p class="text-center text-muted py-3" data-i18n="cart_empty">القائمة فارغة حالياً.</p></div>
+                    <hr>
+                    <input type="text" id="cust-name" class="form-control mb-2" data-i18n-ph="input_name" placeholder="الاسم الكامل">
+                    <input type="text" id="cust-addr" class="form-control" data-i18n-ph="input_address" placeholder="المنطقة / العنوان">
+                </div>
+                <div class="modal-footer d-flex justify-content-between">
+                    <button class="btn btn-outline-light px-4" data-bs-dismiss="modal" data-i18n="modal_close">إغلاق</button>
+                    <button class="btn btn-success px-4 rounded-pill" id="send-wa">
+                        <span data-i18n="modal_send">طلب عرض سعر</span> <i class="fab fa-whatsapp mx-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/905355195730" class="floating-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Preloader
+        window.addEventListener('load', () => { setTimeout(() => { document.getElementById('preloader').style.opacity = '0'; document.getElementById('preloader').style.visibility = 'hidden'; }, 1000); });
+
+        // Translations Dictionary
+        const translations = {
+            ar: {
+                brand_name: "محمود أبو خلف", brand_short: "أبو خلف",
+                nav_home: "الرئيسية", nav_products: "المنتجات", nav_contact: "تواصل معنا",
+                hero_title_1: "مياه نقية وصحية،", hero_title_2: "بأعلى معايير الجودة.", hero_desc: "استعرض مجموعتنا المتميزة من فلاتر المياه المنزلية والمركزية. أضف ما تحتاجه لقائمة الاستفسار وسنتواصل معك فوراً.", hero_btn: "استعرض المعرض",
+                gallery_sub: "التصميم العصري", gallery_title: "معرض منتجاتنا الفاخرة",
+                prod_1_title: "فلتر منزلي (7 مراحل)", prod_2_title: "جهاز تحلية متطور", prod_3_title: "فلتر تنقية - كوري أصلي", prod_3_desc: "نظام حماية متكامل يضمن إزالة كافة الشوائب بفعالية 100%.",
+                prod_4_title: "فلاتر مياه مركزية للمباني", prod_4_desc: "أنظمة ضخمة مخصصة لتنقية مياه المباني والفلل من المصدر الرئيسي.", prod_5_title: "نظام تنقية مدمج", prod_6_title: "طقم شمعات الصيانة",
+                contact_for_price: "تواصل للاستفسار", add_btn: "أضف للاستفسار",
+                footer_title: "محمود أبو خلف لفلاتر المياه", footer_desc: "إسطنبول - تركيا | واتساب: +905355195730", footer_copy: "جميع الحقوق محفوظة © 2024",
+                modal_title: "قائمة الاستفسار", cart_empty: "القائمة فارغة حالياً.", input_name: "الاسم الكامل", input_address: "المنطقة / العنوان", modal_close: "إغلاق", modal_send: "طلب عرض سعر",
+                wa_msg_head: "طلب عرض سعر من الموقع", wa_msg_name: "الاسم", wa_msg_addr: "العنوان", wa_msg_prod: "المنتجات", wa_qty: "الكمية"
+            },
+            en: {
+                brand_name: "Mahmoud Abu Khalaf", brand_short: "Abu Khalaf",
+                nav_home: "Home", nav_products: "Products", nav_contact: "Contact Us",
+                hero_title_1: "Pure & healthy water,", hero_title_2: "with highest standards.", hero_desc: "Explore our premium collection of home and central water filters. Add to your inquiry list and we will contact you.", hero_btn: "Explore Gallery",
+                gallery_sub: "Modern Design", gallery_title: "Our Premium Products",
+                prod_1_title: "Home Filter (7 Stages)", prod_2_title: "Advanced Purifier", prod_3_title: "Original Korean Filter", prod_3_desc: "Complete protection system ensuring 100% removal of impurities.",
+                prod_4_title: "Central Water Filters", prod_4_desc: "Large systems designed to purify water for buildings and villas.", prod_5_title: "Compact System", prod_6_title: "Maintenance Cartridges",
+                contact_for_price: "Contact for price", add_btn: "Add to Inquiry",
+                footer_title: "Mahmoud Abu Khalaf Water Filters", footer_desc: "Istanbul - Turkey | WhatsApp: +905355195730", footer_copy: "All rights reserved © 2024",
+                modal_title: "Your Inquiry List", cart_empty: "List is currently empty.", input_name: "Full Name", input_address: "District / Address", modal_close: "Close", modal_send: "Request Quote",
+                wa_msg_head: "Quote Request from Website", wa_msg_name: "Name", wa_msg_addr: "Address", wa_msg_prod: "Products", wa_qty: "Qty"
+            },
+            tr: {
+                brand_name: "Mahmoud Abu Khalaf", brand_short: "Abu Khalaf",
+                nav_home: "Ana Sayfa", nav_products: "Ürünler", nav_contact: "İletişim",
+                hero_title_1: "Saf ve sağlıklı su,", hero_title_2: "en yüksek standartlarda.", hero_desc: "Ev ve merkezi su filtrelerinden oluşan premium koleksiyonumuzu keşfedin. İhtiyaçlarınızı ekleyin, hemen size ulaşalım.", hero_btn: "Koleksiyonu Keşfet",
+                gallery_sub: "Modern Tasarım", gallery_title: "Premium Ürünlerimiz",
+                prod_1_title: "Ev Filtresi (7 Aşamalı)", prod_2_title: "Gelişmiş Arıtma", prod_3_title: "Orijinal Kore Filtresi", prod_3_desc: "Kirlilikleri %100 temizleyen tam koruma sistemi.",
+                prod_4_title: "Merkezi Su Filtreleri", prod_4_desc: "Bina ve villalar için tasarlanmış büyük arıtma sistemleri.", prod_5_title: "Kompakt Sistem", prod_6_title: "Bakım Kartuşları",
+                contact_for_price: "Fiyat için ulaşın", add_btn: "Ekle / Sor",
+                footer_title: "Mahmoud Abu Khalaf Su Arıtma", footer_desc: "İstanbul - Türkiye | WhatsApp: +905355195730", footer_copy: "Tüm hakları saklıdır © 2024",
+                modal_title: "Talep Listeniz", cart_empty: "Liste şu an boş.", input_name: "Ad Soyad", input_address: "Bölge / Adres", modal_close: "Kapat", modal_send: "Fiyat İste",
+                wa_msg_head: "Web Sitesinden Fiyat Talebi", wa_msg_name: "İsim", wa_msg_addr: "Adres", wa_msg_prod: "Ürünler", wa_qty: "Adet"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function changeLang(lang) {
+            currentLang = lang;
+            const htmlRoot = document.getElementById('html-root');
+            const bsCss = document.getElementById('bootstrap-css');
+            
+            // تحديث اتجاه الصفحة وملف البوتستراب
+            if(lang === 'ar') {
+                htmlRoot.setAttribute('dir', 'rtl');
+                htmlRoot.setAttribute('lang', 'ar');
+                bsCss.href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css";
+                document.getElementById('current-lang').innerText = "العربية";
+            } else {
+                htmlRoot.setAttribute('dir', 'ltr');
+                htmlRoot.setAttribute('lang', lang);
+                bsCss.href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css";
+                document.getElementById('current-lang').innerText = lang === 'en' ? "English" : "Türkçe";
+            }
+
+            // تحديث النصوص
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(translations[lang][key]) el.innerText = translations[lang][key];
+            });
+            // تحديث Placeholders
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if(translations[lang][key]) el.placeholder = translations[lang][key];
+            });
+
+            updateUI(); // تحديث لغة السلة
+        }
+
+        // Logic للسلة (Cart)
+        let cart = [];
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.onclick = function() {
+                // حفظ الـ Key الخاص باسم المنتج للترجمة لاحقاً
+                const nameKey = this.dataset.name; 
+                const img = this.dataset.image;
+                const qty = parseInt(this.closest('.collage-card').querySelector('.qty-input').value) || 1;
+                
+                const item = cart.find(i => i.nameKey === nameKey);
+                if(item) item.qty += qty; else cart.push({nameKey, img, qty});
+                
+                updateUI();
+                
+                const orig = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.classList.remove('btn-gradient'); this.classList.add('btn-success');
+                setTimeout(() => { 
+                    this.innerHTML = orig; 
+                    this.classList.remove('btn-success'); this.classList.add('btn-gradient');
+                }, 1000);
+            }
+        });
+
+        function updateUI() {
+            document.getElementById('cart-count').innerText = cart.reduce((acc, i) => acc + i.qty, 0);
+            const container = document.getElementById('cart-container');
+            
+            if(cart.length === 0) { 
+                container.innerHTML = `<p class="text-center text-muted py-3">${translations[currentLang].cart_empty}</p>`; 
+                return; 
+            }
+            
+            container.innerHTML = cart.map((i, idx) => `
+                <div class="d-flex align-items-center justify-content-between mb-3 border-bottom border-secondary pb-2">
+                    <div class="d-flex align-items-center">
+                        <img src="${i.img}" style="width:45px;height:45px;object-fit:contain;margin-inline-end:10px; background:rgba(255,255,255,0.05); border-radius:5px;">
+                        <span class="small fw-bold text-light">${translations[currentLang][i.nameKey]} <br><span class="text-info">(${translations[currentLang].wa_qty}: ${i.qty})</span></span>
+                    </div>
+                    <i class="fas fa-trash text-danger fs-5 mx-2" style="cursor:pointer;" onclick="removeItem(${idx})"></i>
+                </div>
+            `).join('');
+        }
+
+        window.removeItem = (idx) => { cart.splice(idx, 1); updateUI(); };
+
+        document.getElementById('send-wa').onclick = () => {
+            const name = document.getElementById('cust-name').value;
+            const addr = document.getElementById('cust-addr').value;
+            const t = translations[currentLang];
+            
+            if(!name || cart.length === 0) { alert("Please complete details / يرجى إكمال البيانات"); return; }
+            
+            let msg = `*${t.wa_msg_head}* 📄\n\n👤 ${t.wa_msg_name}: ${name}\n📍 ${t.wa_msg_addr}: ${addr}\n\n*${t.wa_msg_prod}:*\n`;
+            cart.forEach((i, idx) => { msg += `${idx+1}- ${t[i.nameKey]} (${t.wa_qty}: ${i.qty})\n`; });
+            
+            window.open(`https://wa.me/905355195730?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
